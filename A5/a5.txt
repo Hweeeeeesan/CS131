@@ -1,0 +1,411 @@
+A5 Answer
+
+Retweets: None of the top 20 hastags by relative frequency are in the top 20 most frequent hashtags overall
+The overall top 20 are big general topics like ukraine, covid19, and russia. The A5 hashtags are
+rare overall but used a lot by one user, so they are "special" to that user. For replies, there are no overlap and special hastags are theresienstadt and auschwitz (user 586291040),
+growthtech and futuretech (user 25868334), usforthemuk (user 1361083361675137024)
+
+
+Script started on 2026-11-30 18:42:19-05:00
+bash-4.4$ head -3 replies_nobots_uniq_highinfluence.txt
+1000050134535860224	1044285651812839424
+1001903494389944320	22537043
+1002161334060920833	1344356576786866176
+bash-4.4$ head -3 retweets_nobots_uniq_highinfluence.txt
+100256670	105327432
+100256670	1058038885765255175
+100256670	1064545651
+bash-4.4$ head -2 downloaded_tweets_extend_original_ids_nolf.ASCII.CLEAN.tsv | cut -f1-4
+id	author	date	hashtags
+1001517432375316480	379980176	2018-05-29 17:35:37+00:00	disabled
+bash-4.4$ head -2 downloaded_tweets_extend_nolf.ASCII.CLEAN.tsv | cut -f1-4
+id	author	date	hashtags
+1520543208614334465	308045021	2022-04-30 23:18:45+00:00	awesomePeopleOnTwitter
+bash-4.4$ wc -l *highinfluence.txt *.CLEAN.tsv
+     5576 replies_nobots_uniq_highinfluence.txt
+    41715 retweets_nobots_uniq_highinfluence.txt
+   231302 downloaded_tweets_extend_nolf.ASCII.CLEAN.tsv
+   145597 downloaded_tweets_extend_original_ids_nolf.ASCII.CLEAN.tsv
+   424190 total
+bash-4.4$ echo "users in col2 with <3 edges:"; cut -f2 retweets_nobots_uniq_highinfluence.txt | soort | uniq -c | awk '$1<3' | wc -l
+users in col2 with <3 edges:
+0
+bash-4.4$ echo "users in col1 with <3 edges:"; cut -f1 retweets_nobots_uniq_highinfluence.txt | soort | uniq -c | awk '$1<3' | wc -l
+users in col1 with <3 edges:
+28
+bash-4.4$ echo "replies col2 <3:"; cut -f2 replies_nobots_uniq_highinfluence.txt | sort | uniq -c  | awk '$1<3' | wc -l
+replies col2 <3:
+0
+bash-4.4$ echo "replies col1 <3:"; cut -f1 replies_nobots_uniq_highinfluence.txt | sort | uniq -c  | awk '$1<3' | wc -l
+replies col1 <3:
+2579
+bash-4.4$ for net in replies retweets; do
+>   cut -f2 ${net}_nobots_uniq_highinfluence.txt | sort -u > B_$net.txt
+> done
+bash-4.4$ for tsv in downloaded_tweets_extend_original_ids_nolf.ASCII.CLEAN.tsv downloaded_tweets__extend_nolf.ASCII.CLEAN.tsv; do
+>   cut -f2 $tsv | sort -u > authors.tmp
+>   for net in replies retweets; do
+>     echo "$tsv  vs  $net: $(comm -12 authors.tmp B_$net.txt | wc -l) of $(wc -l < B_$net.txt)"
+>   done
+> done
+downloaded_tweets_extend_original_ids_nolf.ASCII.CLEAN.tsv  vs  replies: 640 of 875
+downloaded_tweets_extend_original_ids_nolf.ASCII.CLEAN.tsv  vs  retweets: 5866 of 5866
+downloaded_tweets_extend_nolf.ASCII.CLEAN.tsv  vs  replies: 34 of 875
+downloaded_tweets_extend_nolf.ASCII.CLEAN.tsv  vs  retweets: 14 of 5866
+bash-4.4$ rm authors.tmp
+bash-4.4$ cut -f4 downloaded_tweets_extend_nolf.ASCII.CLEAN.tsv | grep "," | head -3
+"journalism,NPR"
+"LC,exercise"
+"ImmunizeUnder5s,CovidIsntOver"
+bash-4.4$ cut -f4 downloaded_tweets_extend_original_ids_nolf.ASCII.CLEAN.tsv | grep "," | head -3 M[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K3
+"Geology,AmazingGeology"
+"EvilForrestTrump,GopNaziParty,FoxPropagandaNetwork"
+"Trump,KGB,Helsinki2018"
+bash-4.4$ cut -f4 downloaded_tweets_extend_original_ids_nolf.ASCII.CLEAN.tsv | grep "," | head -3 M[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[13P
+[KM[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Crm authors.tmp[K[C[C[C[C[C[C[C[C[C[Cfor tsv in downloaded_tweets_extend_original_ids_nolf.ASCII.CLEAN.tsv downloaded_tweets__extend_nolf.ASCII.CLEAN.tsv; do   cut -f2 $tsv | sort -u > authors.tmp;   for net in replies retwweets; do     echo "$tsv  vs  $net: $(comm -12 authors.tmp B_$net.txt | wc -l) of $(wc -l < B_$nett.txt)";   done; doneMMMnet in replies retweets; do   cut -f2 ${net}_nobots_uniq_highinfluence.txt | sort -u > B_$net.txt; done[K
+[K
+[KMM[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[CMecho "replies col1 <3:"; cut -f1 replies_nobots_uniq_highinfluence.txt | sort | uniq -c | awk '$1<3' | wc -lM[C[C[C[C[C[C2 <3:"; cut -f2
+[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[CMusers in col1 with <3 edges:"; cut -f1 retweets_nobots_uniq_highinfluence.txt | so[13@rt | uniq -c [C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[CM2 with <3 edges:"; cut -f2
+[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[CM[C[C[C[C[C[C[C[C[C[C[51Pwc -l *highinfluence.txt *.CLEAN.tsv
+[KM[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Chead -2 downloaded_tweets_extend_nolf.ASCII.CLEAN.tsv | cut -f1-4[13@original_ids_[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[32P3 retweets_nobots_uniq_highinfluence.txt[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[1Pplies_nobots_uniq_highinfluence.txt[C[C[C[C[C[C[C[C[C[Cls -l *.pdf[K[6P done[2PEOFplot '${f}_hist.txt' using 1:2 with boxes notitle[C[C[C[C[C[C[C[C[C[Cset yrange [0:*][Kx[C[C[C[C[C[C[C[C[C[C[Cstyle fill solid 0.8[C[C[C[C[C[C[C[C[C[C[C[C[C[C[10Pboxwidth 1ylabel 'Number of users who received X (Y)'[C[C[C[C[C[C[C[C[C[C[C[C[C[Cxlabel 'Number of replies/retweets received (X)'[C[C[C[C[C[C[C[C[C[C[C[C[C[Ctitle '${f}'[Koutput '${f}_hist.pdf'[C[C[C[C[C[C[C[C[C[C[C[C[C[C[10Pterminal pdf[C[C[C[C[C[C[C[C[C[C[3Pgnuplot <<EOF[C[C[C[C[C[C[C[C[C[Cfor f in replies_nobots_uniq_highinfluence replies_nobots_uniq_lowinfluence retweets_nobbots_uniq_highinfluence retweets_nobots_uniq_lowinfluence; doM[C[C[C[C[C[C[C[C[C[Cwhich gnuplot[K
+[KM[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cfor f in replies_nobots_uniq_highinfluence replies_nobots_uniq_lowinfluence retweets_nobbots_uniq_highinfluence retweets_nobots_uniq_lowinfluence; do   echo "=== $f ===";   awk '{print $$1}' ${f}_counts.txt | sort -n | uniq -c | awk '{print $2, $1}' > ${f}_hist.txt;   head -5 ${f}_hiist.txt; doneMM[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccut -f2 $f.txt | sort | uniq -c | sort -n > ${f}_counts.txt;   echo "Top 5 users by count:"; tail -5 ${f}_coun[63@ts.txt;   echo "Number of distinct user Bs:"; wc -l < ${f}_counts[C[C[C[C[C[C[C[C[C[CMMM[C[C[C[C[C[C[C[C[C[Cexit[K
+[K
+[K
+[KMMM[C[C[C[C[C[C[C[C[C[C[C[C[C[CbashThen check the format:[C[C[C[C[C[C[C[C[C[Cexit[Kls -la A4rm a4.txt[4Pls -lcd /mnt/scratch/CS131_billa/FA26/DangHieuson/cs131/A4[C[C[C[C[C[C[C[C[C[Cls -l[Krm a4.txtls -la A4[5PexitThen check the format:[C[C[C[C[C[C[C[C[C[Cbash[Kexitfor f in replies_nobots_uniq_highinfluence replies_nobots_uniq_lowinfluence retweets_nobbots_uniq_highinfluence retweets_nobots_uniq_lowinfluence; do   echo "=== $f ===";   cut -f2 $f.txxt | sort | uniq -c | sort -n > ${f}_counts.txt;   echo "Top 5 users by count:"; tail -5 ${f}_counnts.txt;   echo "Number of distinct user Bs:"; wc -l < ${f}_counts.txt; doneMM[C[C[C[C[C[C[C[C[Cawk '{print $1}' ${f}_counts.txt | sort -n | uniq -c | awk '{print $2, $1}' > ${f}_hist.txt;   head -5 ${f}_hist.txt; done[KMMMwhich gnuplot[K
+[K
+[K
+[KMMM[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cfor f in replies_nobots_uniq_highinfluence replies_nobots_uniq_lowinfluence retweets_nobbots_uniq_highinfluence retweets_nobots_uniq_lowinfluence; doM[C[C[C[C[C[C[C[C[C[Cgnuplot <<EOF[K
+#!/bin/bash
+bash-4.4$ 
+bash-4.4$ tweets=$1
+bash-4.4$ net=$2
+bash-4.4$ 
+bash-4.4$ total=$(tail -n +2 "$tweets" | wc -l)
+tail: cannot open '' for reading: No such file or directory
+bash-4.4$ 
+bash-4.4$ cut -f2 "$net" | sort | uniq -c | awk '{print $2 "\t" $1}' > user_counts.tmp
+cut: '': No such file or directory
+bash-4.4$ 
+bash-4.4$ tail -n +2 "$tweets" | cut -f4 | tr -d '"' | tr "," "\n" | tr 'A-Z' 'a-z' \
+>   | grep -v '^$' | sort | uniq -c | awk '{print $2 "\t" $1}' > overall_counts.tmp
+tail: cannot open '' for reading: No such file or directory
+bash-4.4$ 
+bash-4.4$ awk -F'\t' '
+>   NR==FNR { b[$1]=1; next }
+>   FNR==1  { next }
+>   ($2 in b) {
+>     gsub(/"/, "", $4)
+>     n = split($4, h, ",")
+>     for (i = 1; i <= n; i++)
+>       if (h[i] != "") print $2 "\t" tolower(h[i])
+>   }' user_counts.tmp "$tweets" | sort | uniq -c | awk '{print $2 "\t" $3 "\t" $1}' > user_hashtaag_counts.tmp
+bash-4.4$ 
+bash-4.4$ awk -F'\t' -v OFS='\t' -v total="$total" '
+>   FILENAME=="user_counts.tmp"    { ucount[$1] = $2; next }
+>   FILENAME=="overall_counts.tmp" { ocount[$1] = $2; next }
+>   {
+>     user = $1; tag = $2; c = $3
+>     freq_sub = c / ucount[user]
+>     freq_all = ocount[tag] / total
+>     print tag, user, freq_sub / freq_all, freq_sub, freq_all, c, ocount[tag], ucount[user], totaal
+>   }' user_counts.tmp overall_counts.tmp user_hashtag_counts.tmp | sort -t$'\t' -k3,3nr
+bash-4.4$ 
+bash-4.4$ rm -f user_counts.tmp overall_counts.tmp user_hashtag_counts.tmp
+bash-4.4$ cat > freqs.sh << 'EOF'
+> #!/bin/bash
+> 
+> tweets=$1
+> net=$2
+> 
+> total=$(tail -n +2 "$tweets" | wc -l)
+> 
+> cut -f2 "$net" | sort | uniq -c | awk '{print $2 "\t" $1}' > user_counts.tmp
+> 
+> tail -n +2 "$tweets" | cut -f4 | tr -d '"' | tr "," "\n" | tr 'A-Z' 'a-z' \
+>   | grep -v '^$' | sort | uniq -c | awk '{print $2 "\t" $1}' > overall_counts.tmp
+> 
+> awk -F'\t' '
+>   NR==FNR { b[$1]=1; next }
+>   FNR==1  { next }
+>   ($2 in b) {
+>     gsub(/"/, "", $4)
+>     n = split($4, h, ",")
+>     for (i = 1; i <= n; i++)
+>       if (h[i] != "") print $2 "\t" tolower(h[i])
+>   }' user_counts.tmp "$tweets" | sort | uniq -c | awk '{print $2 "\t" $3 "\t" $1}' > user_hashtaag_counts.tmp
+> 
+> awk -F'\t' -v OFS='\t' -v total="$total" '
+>   FILENAME=="user_counts.tmp"    { ucount[$1] = $2; next }
+>   FILENAME=="overall_counts.tmp" { ocount[$1] = $2; next }
+>   {
+>     user = $1; tag = $2; c = $3
+>     freq_sub = c / ucount[user]
+>     freq_all = ocount[tag] / total
+>     print tag, user, freq_sub / freq_all, freq_sub, freq_all, c, ocount[tag], ucount[user], totaal
+>   }' user_counts.tmp overall_counts.tmp user_hashtag_counts.tmp | sort -t$'\t' -k3,3nr
+> 
+> rm -f user_counts.tmp overall_counts.tmp user_hashtag_counts.tmp
+> EOF
+bash-4.4$ chmod +x freqs.sh
+bash-4.4$ ls -l freqs.sh
+-rwxr-xr-x 1 DangHieuson billa 1133 Nov 30 18:45 freqs.sh
+bash-4.4$ head -5 freqs.sh
+#!/bin/bash
+
+tweets=$1
+net=$2
+
+bash-4.4$ T=downloaded_tweets_extend_original_ids_nolf.ASCII.CLEAN.tsv
+bash-4.4$ ./freqs.sh $T retweets_nobots_uniq_highinfluence.txt > retweets_hashtag_freqs.tsv
+
+bash-4.4$ ./freqs.sh $T replies_nobots_uniq_highinfluence.txt  > replies_hashtag_freqs.tsv
+bash-4.4$ wc -l *_hashtag_freqs.tsv
+  11755 replies_hashtag_freqs.tsv
+  54266 retweets_hashtag_freqs.tsv
+  66021 total
+bash-4.4$ head -5 retweets_hashtag_freqs.tsv
+???????_????_???_???	1454476328103600140	48532	0.333333	6.86832e-06	1	1	3	145596
+15by30	14361155	48532	0.333333	6.86832e-06	1	1	3	145596
+1750s	706033492853956608	48532	0.333333	6.86832e-06	1	1	3	145596
+1840s	706033492853956608	48532	0.333333	6.86832e-06	1	1	3	145596
+1860s	706033492853956608	48532	0.333333	6.86832e-06	1	1	3	145596
+bash-4.4$ head -5 replies_hashtag_freqs.tsv
+15by30	14361155	48532	0.333333	6.86832e-06	1	1	3	145596
+8march	155930120	48532	0.333333	6.86832e-06	1	1	3	145596
+9seconds	173672963	48532	0.333333	6.86832e-06	1	1	3	145596
+abcbreakfastnews	85795383	48532	0.333333	6.86832e-06	1	1	3	145596
+abhorrent	164679813	48532	0.333333	6.86832e-06	1	1	3	145596
+bash-4.4$ awk -F'\t' 'NF!=9' *_hashtag_freqs.tsv | wc -l
+0
+cut -f3 retweets_hashtag_freqs.tsv | uniq -c | head -3
+   2276 48532
+      1 47287.6
+      1 45065.4
+bash-4.4$ cut -f3 replies_hashtag_freqs.tsv  | uniq -c | head -3
+    585 48532
+      1 47320.7
+      1 46326
+bash-4.4$ T=downloaded_tweets_extend_original_ids_nolf.ASCII.CLEAN.tsv
+bash-4.4$ 
+bash-4.4$ tail -n +2 $T | cut -f4 | tr -d '"' | tr "," "\n" | tr 'A-Z' 'a-z' | grep -v '^$' | sortt | uniq -c | sort -nr | head -20 > top20_overall.txt
+
+bash-4.4$ cat top20_overall.txt
+   7381 auspol
+   6926 ukraine
+   4578 covid19
+   2676 russia
+   2453 longcovid
+   2229 ai
+   2184 standwithukraine
+   1542 cdnpoli
+   1353 bcpoli
+   1328 omicron
+   1324 writingcommunity
+   1260 writerslift
+   1251 covid
+   1176 breaking
+   1153 demvoice1
+   1089 ableg
+   1033 metaverse
+    990 sayftychat
+    987 russian
+    918 innovation
+bash-4.4$ awk '{print $2}' top20_overall.txt | sort > top20_overall_tags.txt
+bash-4.4$ 
+bash-4.4$ for f in retweets replies; do
+>   echo "===== $f: top 20 by relative frequency ====="
+>   head -20 ${f}_hashtag_freqs.tsv | cut -f1,2,3,6,7,8
+>   cut -f1 ${f}_hashtag_freqs.tsv | head -20 | sort -u > ${f}_top20_rel.txt
+>   echo "--- overlap with overall top 20 (count):"
+>   comm -12 top20_overall_tags.txt ${f}_top20_rel.txt | wc -l
+>   echo "--- in relative top 20 but NOT in overall top 20 (count):"
+>   comm -13 top20_overall_tags.txt ${f}_top20_rel.txt | wc -l
+>   diff top20_overall_tags.txt ${f}_top20_rel.txt | head -30
+> done
+===== retweets: top 20 by relative frequency =====
+???????_????_???_???	1454476328103600140	48532	1	1	3
+15by30	14361155	48532	1	1	3
+1750s	706033492853956608	48532	1	1	3
+1840s	706033492853956608	48532	1	1	3
+1860s	706033492853956608	48532	1	1	3
+1890s	706033492853956608	48532	1	1	3
+1910s	706033492853956608	48532	1	1	3
+1920s	706033492853956608	48532	5	5	3
+1940s	706033492853956608	48532	2	2	3
+?????_2022	1398318421918502912	48532	1	1	3
+2022elections	2529819272	48532	1	1	3
+2022townhalls	250188760	48532	1	1	3
+2januariamsterdam	171084541	48532	1	1	3
+30rosesfordo	1398318421918502912	48532	1	1	3
+350millionforthenhs	20843009	48532	1	1	3
+365sustainabledecisions	1164236689793060864	48532	1	1	3
+37efire	910623276778405888	48532	2	2	3
+3dfashion	44590830	48532	1	1	3
+3dfashiondesign	44590830	48532	1	1	3
+3dhologram	968008274003005440	48532	1	1	3
+--- overlap with overall top 20 (count):
+0
+--- in relative top 20 but NOT in overall top 20 (count):
+20
+1,20c1,20
+< ableg
+< ai
+< auspol
+< bcpoli
+< breaking
+< cdnpoli
+< covid
+< covid19
+< demvoice1
+< innovation
+< longcovid
+< metaverse
+< omicron
+< russia
+< russian
+< sayftychat
+< standwithukraine
+< ukraine
+< writerslift
+< writingcommunity
+---
+> ???????_????_???_???
+> 15by30
+> 1750s
+> 1840s
+> 1860s
+> 1890s
+> 1910s
+> 1920s
+===== replies: top 20 by relative frequency =====
+15by30	14361155	48532	1	1	3
+8march	155930120	48532	1	1	3
+9seconds	173672963	48532	1	1	3
+abcbreakfastnews	85795383	48532	1	1	3
+abhorrent	164679813	48532	1	1	3
+aboriginalvoiceinparliament	116889724	48532	1	1	3
+adriandix	528016807	48532	1	1	3
+airbornewarrior	3282955777	48532	1	1	3
+airbornewomen	4043106914	48532	1	1	3
+amandalacount	145499533	48532	1	1	3
+americansociopath	16582131	48532	3	3	3
+amurdochroyalcommission	116889724	48532	1	1	3
+amywax	1045110787	48532	1	1	3
+anexprience	41438148	48532	1	1	3
+anonymousofficial	279390084	48532	1	1	3
+anotherdayanotherliberal	116889724	48532	1	1	3
+antiasian	970109612597895168	48532	1	1	3
+antishw	143127083	48532	1	1	3
+antishweek	143127083	48532	1	1	3
+anzacs	73981267	48532	1	1	3
+--- overlap with overall top 20 (count):
+0
+--- in relative top 20 but NOT in overall top 20 (count):
+20
+1,20c1,20
+< ableg
+< ai
+< auspol
+< bcpoli
+< breaking
+< cdnpoli
+< covid
+< covid19
+< demvoice1
+< innovation
+< longcovid
+< metaverse
+< omicron
+< russia
+< russian
+< sayftychat
+< standwithukraine
+< ukraine
+< writerslift
+< writingcommunity
+---
+> 15by30
+> 8march
+> 9seconds
+> abcbreakfastnews
+> abhorrent
+> aboriginalvoiceinparliament
+> adriandix
+> airbornewarrior
+bash-4.4$ for f in retweets replies; do
+>   echo "===== $f: top 20 relative freq, count_H_entire_dataset >= 20 ====="
+>   awk -F'\t' '$7>=20' ${f}_hashtag_freqs.tsv | head -20 | cut -f1,2,3,6,7,8
+> done
+===== retweets: top 20 relative freq, count_H_entire_dataset >= 20 =====
+onejobmorrison	1376405345665347585	48532	52	52	3
+worsteverpm	1376405345665347585	48532	48	48	3
+minerals	2360816491	47287.6	38	39	3
+digitalcurrency	243568454	45065.4	26	28	3
+mining	243568454	44120	20	22	3
+uam	169089681	44120	20	22	3
+tech4good	326229600	39591.9	93	114	3
+realdailybriefing	97621178	39156.5	71	88	3
+dope	1376405345665347585	38825.6	16	20	3
+johnsonout61	1306160342695907328	37502	17	22	3
+harvardhealth	22708797	36399	24	24	4
+nhlstats	1360098198	36399	28	28	4
+soulmusic	132173493	36399	23	23	4
+virtualworld	243568454	36007.6	46	62	3
+musique	132173493	35749	110	112	4
+jazzmusic	132173493	35428.4	73	75	4
+digitalaaaaaaets	243568454	35296	16	22	3
+musica	132173493	34816.4	110	115	4
+usforthemuk	1361083361675137024	34744.5	21	22	4
+aircraft	169089681	34665.7	30	42	3
+===== replies: top 20 relative freq, count_H_entire_dataset >= 20 =====
+theresienstadt	586291040	48532	78	78	3
+auschwitz	586291040	47320.7	586	601	3
+usforthemuk	1361083361675137024	46326	21	22	3
+torybrexit	1010384732759252997	38421.2	19	24	3
+growthtech	25868334	36399	66	66	4
+unitedblue2022	826631824700997633	36399	26	26	4
+zic2021	25868334	36399	20	20	4
+bbcpapers	612473	33972.4	28	30	4
+futuretech	25868334	33028.7	49	54	4
+greatbarrierreef	611278121	32932.4	38	56	3
+scoutingforgrowth	25868334	29382.3	67	83	4
+nytimes	1094971056358637568	29119.2	15	25	3
+goldsteinvotes	135890983	28878.5	72	121	3
+notatarget	14159148	28409	24	41	3
+simonelafray	1149445446433218563	26331.2	85	94	5
+wicca	3152110454	25883.7	24	27	5
+update	380648579	24917.4	102	149	4
+awardwinning	1149445446433218563	24688	39	46	5
+annihilatelnp	1573800344	24266	20	20	6
+zoeforgoldstein	135890983	24266	15	30	3
+bash-4.4$ for f in retweets replies; do   echo "===== $f: top 20 relative freq, count_H_entire_dattaset >= 20 =====";   awk -F'\t' '$7>=20' ${f}_hashtag_freqs.tsv | head -20 | cut -f1,2,3,6,7,8; ddoneMM[C[C[C[C[C[C[K
+[K
+[KMM[C[C[C[C[C[C[C[C[C[Cfor f in retweets replies; do
+>   echo "$f overlap with overall top 20: $(comm -12 top20_overall_tags.txt ${f}_top20_rel.txt | wwc -l)"
+> done
+retweets overlap with overall top 20: 0
+replies overlap with overall top 20: 0
+bash-4.4$ cat top20_overall.txt
+   7381 auspol
+   6926 ukraine
+   4578 covid19
+   2676 russia
+   2453 longcovid
+   2229 ai
+   2184 standwithukraine
+   1542 cdnpoli
+   1353 bcpoli
+   1328 omicron
+   1324 writingcommunity
+   1260 writerslift
+   1251 covid
+   1176 breaking
+   1153 demvoice1
+   1089 ableg
+   1033 metaverse
+    990 sayftychat
+    987 russian
+    918 innovation
+bash-4.4$ exit
+
+Script done on 2026-11-30 18:49:16-05:00
